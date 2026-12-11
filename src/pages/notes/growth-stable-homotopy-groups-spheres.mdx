@@ -1,0 +1,31 @@
+---
+layout: ../../layouts/NoteLayout.astro
+title: Growth of the Stable Homotopy Groups of Spheres
+description: Bounds on the growth of stable stems at every prime, contradicting the quadratic growth conjecture of Isaksen, Wang, and Xu.
+date: 2026-12-12
+---
+
+[Download the PDF](/notes/growth-stable-homotopy-groups-spheres.pdf)
+
+## Abstract
+
+Fix a prime $p$. Let $R_p(K)$ be the sum of the mod-$p$ ranks of the stable
+stems in degrees $0$ through $K$, and let $F_p(K)$ be the sum of the
+base-$p$ logarithms of the orders of their positive-degree $p$-primary parts.
+With $L=\log_p K$, we prove
+
+$$
+\begin{aligned}
+\frac{L^3}{48}-\frac{L^2}{4}\log_p L-O_p(L^2)
+&\leq \log_p R_p(K) \\
+&\leq \log_p(F_p(K)+1) \\
+&\leq \frac{L^3}{6}+O_p(L^2).
+\end{aligned}
+$$
+
+In particular, $F_p(K)$ grows faster than every power of $K$, contrary to
+the quadratic bound conjectured by Isaksen, Wang, and Xu. For the lower
+bound we count monomials in the ordinary Adams spectral sequence of
+Mahowald's Thom spectrum $y(h)$, with $h=\frac{1}{2}L+O(1)$. We prove
+the required finite-range collapse at every prime. At odd primes this
+recovers a subrange of a theorem of Mahowald, Ravenel, and Shick.
