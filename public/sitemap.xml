@@ -36,6 +36,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://wei-yang-math.github.io/notes/telescope-conjecture/norm-one-twists/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://wei-yang-math.github.io/notes/telescope-conjecture/finite-and-chromatic-localization-of-fp-spectra/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
