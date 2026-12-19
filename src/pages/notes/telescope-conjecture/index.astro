@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const modules = import.meta.glob("./*.mdx", { eager: true });
+const notes = Object.entries(modules).map(([path, module]) => {
+  const { frontmatter } = module as {
+    frontmatter: { title: string; description?: string; order?: number };
+  };
+  return {
+    ...frontmatter,
+    url: `/notes/telescope-conjecture/${path.slice(2, -4)}/`,
+  };
+}).sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity) || a.title.localeCompare(b.title));
+---
+
+<BaseLayout
+  title="Telescope Conjecture"
+  description="Reading notes on the telescope conjecture and related work, with attribution to the original sources."
+>
+  <article class="page" aria-labelledby="series-title">
+    <p class="eyebrow"><a href="/notes/">Notes</a></p>
+    <h1 id="series-title">Telescope Conjecture</h1>
+
+    <p class="lead">
+      This series collects reading notes on the telescope conjecture and
+      related questions in chromatic homotopy theory.
+    </p>
+
+    <p>
+      <strong>Attribution.</strong> All key ideas in this series come from the
+      work of Robert Burklund, Jeremy Hahn, Ishan Levy, and Tomer Schlank
+      (BHLS); the work of Robert Burklund, Dustin Clausen, and Ishan Levy;
+      and related papers. These notes are expository, and the credit for the
+      underlying ideas belongs to the authors of the original works.
+    </p>
+
+    <section aria-labelledby="series-notes-title">
+      <h2 id="series-notes-title" class="list-section-title">Notes in This Series</h2>
+      {notes.length ? (
+        <ul class="section-list notes-list">
+          {notes.map((note) => (
+            <li>
+              <h3 class="note-list-title"><a href={note.url}>{note.title}</a></h3>
+              {note.description && <p class="muted">{note.description}</p>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted">No notes have been posted in this series yet.</p>
+      )}
+    </section>
+  </article>
+</BaseLayout>
