@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { motivicSeriesSlugs } from "../../../data/motivic-series";
+
+const modules = import.meta.glob("../*.mdx", { eager: true });
+const notes = motivicSeriesSlugs.map((slug) => {
+  const { frontmatter } = modules[`../${slug}.mdx`] as {
+    frontmatter: { title: string; description?: string };
+  };
+  return { ...frontmatter, url: `/notes/${slug}/` };
+});
+---
+
+<BaseLayout
+  title="Motivic Spectra and Purity"
+  description="Notes on non-A1-invariant motivic spectra, logarithmic motivic homotopy theory, purity, duality, and Chow groups."
+>
+  <article class="page" aria-labelledby="series-title">
+    <p class="eyebrow"><a href="/notes/">Notes</a></p>
+    <h1 id="series-title">Motivic Spectra and Purity</h1>
+    <p class="lead">
+      This series collects notes on non-<span aria-label="A1">A<sup>1</sup></span>-invariant
+      motivic spectra, their relationship with logarithmic motivic homotopy
+      theory, and questions of purity, duality, and Chow groups.
+    </p>
+
+    <section aria-labelledby="series-notes-title">
+      <h2 id="series-notes-title" class="list-section-title">Notes in This Series</h2>
+      <ul class="section-list notes-list">
+        {notes.map((note) => (
+          <li>
+            <h3 class="note-list-title"><a href={note.url}>{note.title}</a></h3>
+            {note.description && <p class="muted">{note.description}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="related-notes-title">
+      <h2 id="related-notes-title" class="list-section-title">Related Notes</h2>
+      <p><a href="/notes/characteristic-p-ctau/">Characteristic-p Motivic Spectra and Modules over Cτ</a></p>
+    </section>
+  </article>
+</BaseLayout>

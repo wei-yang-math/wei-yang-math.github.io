@@ -1,7 +1,14 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { motivicSeriesSlugs } from "../../data/motivic-series";
 
 const series = [
+  {
+    title: "Motivic Spectra and Purity",
+    description:
+      "Notes on non-A1-invariant motivic spectra, logarithmic motivic homotopy theory, purity, duality, and Chow groups.",
+    url: "/notes/motivic-spectra-and-purity/",
+  },
   {
     title: "Telescope Conjecture",
     description:
@@ -21,6 +28,7 @@ const noteModules = Object.entries(
 );
 
 const notes = noteModules
+  .filter(([filePath]) => !motivicSeriesSlugs.includes(filePath.slice(2, -4)))
   .map(([filePath, note]) => {
     const frontmatter = (note as { frontmatter?: unknown }).frontmatter as {
       title?: string;
